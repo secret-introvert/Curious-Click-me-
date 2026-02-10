@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LDR Website</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background: linear-gradient(120deg,#ffd6e7,#cce7ff);
+    text-align:center;
+    padding:40px;
+}
+
+.container{
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.1);
+    max-width:400px;
+    margin:auto;
+    position:relative;
+}
+
+button{
+    padding:12px 20px;
+    border:none;
+    border-radius:12px;
+    margin:10px;
+    font-size:16px;
+    cursor:pointer;
+}
+
+.yes{
+    background:#4CAF50;
+    color:white;
+}
+
+.no{
+    background:#ff4d6d;
+    color:white;
+}
+
+.gift{
+    background:#6c63ff;
+    color:white;
+}
+
+.hidden{
+    display:none;
+}
+
+.page{
+    display:none;
+}
+
+.active{
+    display:block;
+}
+
+#lyricsBox{
+    margin-top:20px;
+    font-size:18px;
+    min-height:40px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- MUSIC -->
+<audio id="music" src="since_one_day_ft_flow_g_skusta_clee.mp3"></audio>
+
+<!-- PAGE 1 -->
+<div id="page1" class="container page active">
+<h2>Wanna play ML?</h2>
+<button class="yes" onclick="nextPage(2)">YES</button>
+<button class="no" onclick="moveNo(this)">NO</button>
+</div>
+
+<!-- PAGE 2 -->
+<div id="page2" class="container page">
+<h2>Pakinggan mo ang <br><b>Since Day One ft. Flow G – Skusta Clee</b></h2>
+<button onclick="playMusic()">PLAY MUSIC</button>
+<div id="lyricsBox"></div>
+</div>
+
+<!-- PAGE 3 -->
+<div id="page3" class="container page">
+<h2>Handa kana ba sa sasabihin ko? O gift muna?</h2>
+<button onclick="showYes()">MAYBE</button>
+<button id="yesBtn" class="yes hidden" onclick="nextPage(4)">YES</button>
+</div>
+
+<!-- PAGE 4 -->
+<div id="page4" class="container page">
+<h2>Pili ka muna ng gift</h2>
+<button class="gift" onclick="openGift(1)">Gift 1</button>
+<button class="gift" onclick="openGift(2)">Gift 2</button>
+<button class="gift" onclick="openGift(3)">Gift 3</button>
+<br><br>
+<button id="surpriseBtn" class="hidden yes" onclick="nextPage(5)">SURPRISE ❤️</button>
+</div>
+
+<!-- PAGE 5 -->
+<div id="page5" class="container page">
+<h2>Confession 💖</h2>
+<p>
+Hello, kumain kana?<br>
+Sana napasaya ko yung araw mo ngayun<br>
+sa pinag effortan ko na website<br>
+para mapasaya lang kita.
+</p>
+</div>
+
+<script>
+function nextPage(num){
+    document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+    document.getElementById('page'+num).classList.add('active');
+}
+
+function moveNo(btn){
+    let x = Math.random()*250;
+    let y = Math.random()*250;
+    btn.style.position="absolute";
+    btn.style.left=x+"px";
+    btn.style.top=y+"px";
+}
+
+function playMusic(){
+    let music = document.getElementById("music");
+    music.play();
+
+    startLyrics();
+
+    music.onended = function(){
+        nextPage(3);
+    }
+}
+
+function showYes(){
+    document.getElementById("yesBtn").classList.remove("hidden");
+}
+
+function openGift(num){
+    let message = "";
+
+    if(num === 1){
+        message = "🎮 Tara laro?";
+    } else if(num === 2){
+        message = "🥳 Surprise kiss ko saan? Vm mo nalang";
+    } else if(num === 3){
+        message = "🥶 Nilalamig ako tapos ang layo mo, pano nako.";
+    }
+
+    alert(message);
+    document.getElementById("surpriseBtn").classList.remove("hidden");
+}
+
+// AUTO-SYNC LYRICS (SMOOTH)
+function startLyrics(){
+    const lyrics = [
+        { time: 20, text: "Binabawi ko na 'di ko pala kayang mag-isa at solo..." },
+        { time: 23, text: "Gusto kong samahan mo ako" },
+        { time: 25, text: "Minsan lang magbihis dahil okay na sa sando't polo" },
+        { time: 29, text: "Pero ngayon naka-todo" },
+        { time: 31, text: "Para kung dumating ka sa party, yeah" },
+        { time: 35, text: "Baka gumana 'yung pagpapapansin kung sakali, yeah" }
+    ];
+
+    const music = document.getElementById("music");
+    const box = document.getElementById("lyricsBox");
+    let currentLine = -1;
+
+    music.ontimeupdate = function(){
+        const t = music.currentTime;
+
+        for(let i = lyrics.length - 1; i >= 0; i--){
+            if(t >= lyrics[i].time && currentLine !== i){
+                currentLine = i;
+                box.style.opacity = 0;
+                setTimeout(() => {
+                    box.innerText = lyrics[i].text;
+                    box.style.opacity = 1;
+                }, 200);
+                break;
+            }
+        }
+    }
+}
+</script>
+
+</body>
+</html>
